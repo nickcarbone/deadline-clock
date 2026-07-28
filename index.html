@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DEADLINE — the news day, in progress</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Martian+Mono:wght@300;400;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bone:#EDEAE3;
+  --plaster:#E3DFD6;
+  --ink:#1C1F26;
+  --dust:#8D887C;
+  --rule:#C9C4B8;
+  --signal:#B3242B;
+  --live:#1F5F4E;
+  --amber:#A8681B;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--plaster)}
+body{
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 320px),
+    var(--plaster);
+  color:var(--ink);
+  font-family:'Newsreader',Georgia,serif;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:34px 26px 90px}
+
+/* ---------- masthead ---------- */
+.masthead{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  border-bottom:2px solid var(--ink);padding-bottom:14px}
+.wordmark{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(40px,7vw,74px);
+  line-height:.86;letter-spacing:-.035em;font-variation-settings:'opsz' 72}
+.wordmark .dot{color:var(--signal)}
+.kicker{font-family:'Newsreader',serif;font-style:italic;font-weight:300;color:var(--dust);
+  font-size:17px;margin-top:8px;max-width:34ch;line-height:1.35}
+.utcbox{text-align:right;font-family:'Martian Mono',monospace}
+.utcbox .lbl{font-size:9.5px;letter-spacing:.22em;color:var(--dust);text-transform:uppercase}
+.utcbox .big{font-size:clamp(26px,4.4vw,40px);font-weight:600;letter-spacing:-.03em;line-height:1.05}
+.utcbox .sub{font-size:10px;color:var(--dust);letter-spacing:.08em;margin-top:4px}
+
+/* ---------- section furniture ---------- */
+.sechead{display:flex;align-items:baseline;gap:12px;margin:38px 0 14px}
+.sechead h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:13px;
+  letter-spacing:.2em;text-transform:uppercase}
+.sechead .line{flex:1;height:1px;background:var(--rule)}
+.sechead .aside{font-family:'Martian Mono',monospace;font-size:9.5px;color:var(--dust);letter-spacing:.1em}
+
+/* ---------- the clock wall ---------- */
+.wall{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:14px 10px;
+  background:var(--bone);border:1px solid var(--rule);padding:22px 16px 18px;
+  box-shadow:inset 0 1px 0 #fff, 0 1px 0 rgba(0,0,0,.05)}
+.clk{text-align:center}
+.clk svg{width:100%;max-width:96px;height:auto;display:block;margin:0 auto}
+.clk .city{font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:10.5px;
+  letter-spacing:.15em;text-transform:uppercase;margin-top:9px}
+.clk .lt{font-family:'Martian Mono',monospace;font-size:10px;color:var(--dust);margin-top:2px}
+.clk .state{font-family:'Martian Mono',monospace;font-size:8.5px;letter-spacing:.06em;
+  margin-top:4px;color:var(--dust);min-height:1.2em}
+.clk.hot .state{color:var(--signal)}
+.clk.air .state{color:var(--live)}
+
+/* ---------- who owns the day ---------- */
+.owns{margin-top:16px;border-left:3px solid var(--signal);padding:12px 0 12px 16px;
+  font-size:19px;line-height:1.45;font-weight:300}
+.owns b{font-weight:500}
+.owns .mono{font-family:'Martian Mono',monospace;font-size:15px;font-weight:400}
+
+/* ---------- columns ---------- */
+.cols{display:grid;grid-template-columns:1.15fr .85fr;gap:34px}
+@media(max-width:860px){.cols{grid-template-columns:1fr;gap:8px}}
+
+.feed{border-top:1px solid var(--rule)}
+.row{display:grid;grid-template-columns:78px 1fr auto;gap:14px;align-items:baseline;
+  padding:11px 2px;border-bottom:1px solid var(--rule)}
+.row .cd{font-family:'Martian Mono',monospace;font-size:12px;font-weight:600;letter-spacing:-.02em}
+.row.soon .cd{color:var(--signal)}
+.row .what{font-size:16.5px;line-height:1.3}
+.row .what .org{font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:11px;
+  letter-spacing:.13em;text-transform:uppercase;color:var(--dust);display:block;margin-bottom:2px}
+.row .when{font-family:'Martian Mono',monospace;font-size:10px;color:var(--dust);text-align:right;white-space:nowrap}
+.row .when i{font-style:normal;display:block;color:var(--rule)}
+
+.live .row{border-bottom:1px dotted var(--rule)}
+.live .row .cd{color:var(--live)}
+
+.conf{display:inline-block;font-family:'Martian Mono',monospace;font-size:7.5px;letter-spacing:.14em;
+  border:1px solid var(--rule);padding:1px 4px;margin-left:7px;color:var(--dust);vertical-align:2px;
+  text-transform:uppercase}
+.conf.doc{border-color:var(--ink);color:var(--ink)}
+.conf.sch{border-color:var(--amber);color:var(--amber)}
+.conf.con{border-style:dashed}
+
+/* ---------- 24h band ---------- */
+.band{margin-top:10px;border:1px solid var(--rule);background:var(--bone);padding:18px 14px 10px;position:relative}
+.bandinner{position:relative;height:56px}
+.bandline{position:absolute;left:0;right:0;top:26px;height:1px;background:var(--rule)}
+.tick{position:absolute;top:20px;width:1px;height:7px;background:var(--rule)}
+.tick span{position:absolute;top:12px;left:-13px;width:26px;text-align:center;
+  font-family:'Martian Mono',monospace;font-size:8px;color:var(--dust)}
+.ev{position:absolute;top:14px;width:2px;height:12px;background:var(--ink);opacity:.5}
+.ev.con{opacity:.22}
+.nowmark{position:absolute;top:2px;bottom:14px;width:2px;background:var(--signal)}
+.nowmark:after{content:'NOW';position:absolute;top:-11px;left:-9px;font-family:'Martian Mono',monospace;
+  font-size:8px;letter-spacing:.14em;color:var(--signal)}
+
+/* ---------- footer ---------- */
+.foot{margin-top:44px;border-top:2px solid var(--ink);padding-top:16px;
+  display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media(max-width:760px){.foot{grid-template-columns:1fr}}
+.foot h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:11px;
+  letter-spacing:.2em;text-transform:uppercase;margin-bottom:9px}
+.foot p{font-size:14.5px;line-height:1.5;font-weight:300;color:#3c4048;margin-bottom:9px}
+.foot .legend div{display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;font-size:13.5px;
+  line-height:1.4;font-weight:300;color:#3c4048}
+
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div>
+      <div class="wordmark">DEADLINE<span class="dot">.</span></div>
+      <div class="kicker">The news day never stops. It just changes hands. Here is where it is right now.</div>
+    </div>
+    <div class="utcbox">
+      <div class="lbl">Coordinated Universal Time</div>
+      <div class="big" id="utc">--:--:--</div>
+      <div class="sub" id="utcdate">—</div>
+    </div>
+  </header>
+
+  <div class="sechead"><h2>The wall</h2><div class="line"></div>
+    <div class="aside">local time · desk state</div></div>
+  <div class="wall" id="wall"></div>
+
+  <div class="owns" id="owns">—</div>
+
+  <div class="cols">
+    <div>
+      <div class="sechead"><h2>Next to publish</h2><div class="line"></div>
+        <div class="aside">countdown</div></div>
+      <div class="feed" id="next"></div>
+    </div>
+    <div>
+      <div class="sechead"><h2>Started in the last hour</h2><div class="line"></div></div>
+      <div class="feed live" id="recent"></div>
+    </div>
+  </div>
+
+  <div class="sechead"><h2>The next 24 hours</h2><div class="line"></div>
+    <div class="aside">UTC</div></div>
+  <div class="band">
+    <div class="bandinner" id="band">
+      <div class="bandline"></div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div>
+      <h3>What this is</h3>
+      <p>A wall of clocks, the way a newsroom used to have. Each face carries a desk state inferred from local hour, and the feed beneath tracks fixed publication moments across the day — the newsletters, bulletins, opening bells and data drops that structure the global news cycle.</p>
+      <p>Everything is computed on your machine from your system clock and the IANA time zone database. No network calls, no feeds, nothing to rot. Daylight saving is handled automatically. Market and broadcast entries hide on weekends.</p>
+    </div>
+    <div>
+      <h3>How much to trust each line</h3>
+      <div class="legend">
+        <div><span class="conf doc">Doc</span><span>Published or officially scheduled. Exchange hours, stated newsletter send times.</span></div>
+        <div><span class="conf sch">Sched</span><span>A fixed slot in a published schedule that can move for breaking news or seasonal changes.</span></div>
+        <div><span class="conf con">Conv</span><span>Reconstructed from convention. Most print deadlines are not published; these are informed approximations and should not be cited.</span></div>
+      </div>
+      <p style="margin-top:12px;font-size:13px;color:var(--dust)">Data compiled July 2026. Verify before publication. FOMC and data-release rows fire on their scheduled clock time daily here; the real calendar is intermittent.</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* ---------------- time zone helpers ---------------- */
+function tzOffsetMs(tz, date){
+  const dtf = new Intl.DateTimeFormat('en-US',{timeZone:tz,hour12:false,
+    year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  const p = {};
+  for(const x of dtf.formatToParts(date)) p[x.type]=x.value;
+  const asUTC = Date.UTC(+p.year, +p.month-1, +p.day, (+p.hour)%24, +p.minute, +p.second);
+  return asUTC - date.getTime();
+}
+function tzParts(tz, date){
+  const dtf = new Intl.DateTimeFormat('en-US',{timeZone:tz,hour12:false,weekday:'short',
+    year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  const p={};
+  for(const x of dtf.formatToParts(date)) p[x.type]=x.value;
+  return {y:+p.year,m:+p.month,d:+p.day,H:(+p.hour)%24,M:+p.minute,S:+p.second,wd:p.weekday};
+}
+/* absolute instant for a wall-clock time in a zone */
+function instantOf(tz,y,m,d,H,M){
+  const guess = Date.UTC(y,m-1,d,H,M);
+  let inst = guess - tzOffsetMs(tz,new Date(guess));
+  inst = guess - tzOffsetMs(tz,new Date(inst));
+  return inst;
+}
+const WD = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+/* ---------------- the clock wall ---------------- */
+const CITIES = [
+  {city:'Sydney',   tz:'Australia/Sydney'},
+  {city:'Tokyo',    tz:'Asia/Tokyo'},
+  {city:'Hong Kong',tz:'Asia/Hong_Kong'},
+  {city:'Delhi',    tz:'Asia/Kolkata'},
+  {city:'Dubai',    tz:'Asia/Dubai'},
+  {city:'Berlin',   tz:'Europe/Berlin'},
+  {city:'London',   tz:'Europe/London'},
+  {city:'New York', tz:'America/New_York'},
+  {city:'Chicago',  tz:'America/Chicago'},
+  {city:'Los Angeles',tz:'America/Los_Angeles'}
+];
+
+/* desk state by local hour — the rhythm of a general-news operation */
+function deskState(H, isWeekend){
+  if(H<4)  return {t:'night desk',    k:''};
+  if(H<7)  return {t:'briefings out', k:'air'};
+  if(H<10) return {t:'morning peak',  k:'air'};
+  if(H<14) return {t:'day desk',      k:''};
+  if(H<17) return {t:'budget / files',k:''};
+  if(H<20) return {t:'evening air',   k:'air'};
+  if(H<23) return {t:'deadline',      k:isWeekend?'':'hot'};
+  return    {t:'press run',    k:isWeekend?'':'hot'};
+}
+
+function clockSVG(id){
+  return `<svg viewBox="0 0 100 100" aria-hidden="true">
+    <circle cx="50" cy="50" r="47" fill="#F7F5F0" stroke="#1C1F26" stroke-width="3"/>
+    <g stroke="#1C1F26" stroke-width="1.6">
+      ${[...Array(12)].map((_,i)=>{
+        const a=(i*30)*Math.PI/180, r1=i%3===0?36:40;
+        return `<line x1="${50+r1*Math.sin(a)}" y1="${50-r1*Math.cos(a)}" x2="${50+43*Math.sin(a)}" y2="${50-43*Math.cos(a)}"/>`;
+      }).join('')}
+    </g>
+    <circle id="${id}-tint" cx="50" cy="50" r="45" fill="#1C1F26" opacity="0"/>
+    <line id="${id}-h" x1="50" y1="50" x2="50" y2="27" stroke="#1C1F26" stroke-width="4.4" stroke-linecap="round"/>
+    <line id="${id}-m" x1="50" y1="50" x2="50" y2="16" stroke="#1C1F26" stroke-width="2.8" stroke-linecap="round"/>
+    <line id="${id}-s" x1="50" y1="57" x2="50" y2="14" stroke="#B3242B" stroke-width="1.1" stroke-linecap="round"/>
+    <circle cx="50" cy="50" r="2.6" fill="#1C1F26"/>
+  </svg>`;
+}
+
+const wall = document.getElementById('wall');
+CITIES.forEach((c,i)=>{
+  const el = document.createElement('div');
+  el.className='clk'; el.id='clk'+i;
+  el.innerHTML = clockSVG('c'+i) +
+    `<div class="city">${c.city}</div><div class="lt" id="lt${i}">--:--</div>`+
+    `<div class="state" id="st${i}"></div>`;
+  wall.appendChild(el);
+});
+
+/* ---------------- the schedule ----------------
+   time is LOCAL to tz. days: 'wd' weekdays only, 'all' every day.
+   conf: doc | sch | con                                            */
+const EVENTS = [
+ // North America
+ {org:'NPR',       label:'Morning Edition goes to air',            tz:'America/New_York', t:'05:00', days:'wd', conf:'sch'},
+ {org:'Politico',  label:'Playbook lands',                          tz:'America/New_York', t:'06:00', days:'wd', conf:'doc'},
+ {org:'Axios',     label:'Axios AM lands',                          tz:'America/New_York', t:'06:00', days:'wd', conf:'doc'},
+ {org:'US Federal',label:'Economic data lock lifts (BLS, BEA)',     tz:'America/New_York', t:'08:30', days:'wd', conf:'sch'},
+ {org:'NYSE',      label:'Opening bell',                            tz:'America/New_York', t:'09:30', days:'wd', conf:'doc'},
+ {org:'Federal Reserve',label:'FOMC statement window',              tz:'America/New_York', t:'14:00', days:'wd', conf:'sch'},
+ {org:'LA Times',  label:'Print sports deadline, earliest',         tz:'America/Los_Angeles', t:'15:00', days:'wd', conf:'doc'},
+ {org:'NYSE',      label:'Closing bell',                            tz:'America/New_York', t:'16:00', days:'wd', conf:'doc'},
+ {org:'Axios',     label:'Axios PM lands',                          tz:'America/New_York', t:'16:00', days:'wd', conf:'con'},
+ {org:'ABC / CBS / NBC',label:'Network evening newscasts',          tz:'America/New_York', t:'18:30', days:'wd', conf:'sch'},
+ {org:'PBS',       label:'NewsHour goes to air',                    tz:'America/New_York', t:'19:00', days:'wd', conf:'sch'},
+ {org:'US metros', label:'Main news print deadline window opens',   tz:'America/New_York', t:'22:30', days:'all',conf:'con'},
+ {org:'US metros', label:'Presses roll, East Coast',                tz:'America/New_York', t:'23:45', days:'all',conf:'con'},
+
+ // Europe
+ {org:'Financial Times',label:'First FT goes out',                  tz:'Europe/London', t:'06:00', days:'wd', conf:'con'},
+ {org:'BBC Radio 4',label:'Today programme opens',                  tz:'Europe/London', t:'06:00', days:'wd', conf:'sch'},
+ {org:'London Stock Exchange',label:'Open',                         tz:'Europe/London', t:'08:00', days:'wd', conf:'doc'},
+ {org:'Deutsche Börse',label:'Xetra open',                          tz:'Europe/Berlin', t:'09:00', days:'wd', conf:'doc'},
+ {org:'Wires',     label:'London hands the file to New York',       tz:'Europe/London', t:'13:00', days:'wd', conf:'con'},
+ {org:'London Stock Exchange',label:'Close',                        tz:'Europe/London', t:'16:30', days:'wd', conf:'doc'},
+ {org:'Deutsche Börse',label:'Xetra close',                         tz:'Europe/Berlin', t:'17:30', days:'wd', conf:'doc'},
+ {org:'ARD',       label:'Tagesschau, on the hour',                 tz:'Europe/Berlin', t:'20:00', days:'all',conf:'sch'},
+ {org:'Fleet Street',label:'First editions away',                   tz:'Europe/London', t:'21:30', days:'all',conf:'con'},
+ {org:'Channel One',label:'Vremya',                                 tz:'Europe/Moscow', t:'21:00', days:'all',conf:'sch'},
+ {org:'BBC One',   label:'News at Ten',                             tz:'Europe/London', t:'22:00', days:'wd', conf:'sch'},
+
+ // Asia-Pacific & Gulf
+ {org:'NHK',       label:'Morning news block peaks',                tz:'Asia/Tokyo', t:'07:00', days:'all',conf:'con'},
+ {org:'Tokyo Stock Exchange',label:'Open',                          tz:'Asia/Tokyo', t:'09:00', days:'wd', conf:'doc'},
+ {org:'NSE / BSE', label:'Open',                                    tz:'Asia/Kolkata', t:'09:15', days:'wd', conf:'doc'},
+ {org:'HKEX',      label:'Open',                                    tz:'Asia/Hong_Kong', t:'09:30', days:'wd', conf:'doc'},
+ {org:'ASX',       label:'Open',                                    tz:'Australia/Sydney', t:'10:00', days:'wd', conf:'doc'},
+ {org:'NSE / BSE', label:'Close',                                   tz:'Asia/Kolkata', t:'15:30', days:'wd', conf:'doc'},
+ {org:'Tokyo Stock Exchange',label:'Close',                         tz:'Asia/Tokyo', t:'15:30', days:'wd', conf:'sch'},
+ {org:'HKEX',      label:'Close',                                   tz:'Asia/Hong_Kong', t:'16:00', days:'wd', conf:'doc'},
+ {org:'ASX',       label:'Close',                                   tz:'Australia/Sydney', t:'16:00', days:'wd', conf:'doc'},
+ {org:'ABC',       label:'Evening bulletin',                        tz:'Australia/Sydney', t:'19:00', days:'all',conf:'sch'},
+ {org:'Al Jazeera',label:'Arabic prime bulletin',                   tz:'Asia/Dubai', t:'21:00', days:'all',conf:'con'},
+ {org:'Indian networks',label:'English prime time',                 tz:'Asia/Kolkata', t:'21:00', days:'all',conf:'con'},
+ {org:'TV Globo',  label:'Jornal Nacional',                         tz:'America/Sao_Paulo', t:'20:30', days:'wd', conf:'con'},
+ {org:'Japanese dailies',label:'Morning edition final deadline',    tz:'Asia/Tokyo', t:'01:30', days:'all',conf:'con'}
+];
+
+const CONFLBL = {doc:['Doc','doc'], sch:['Sched','sch'], con:['Conv','con']};
+
+/* next occurrence of an event at or after `from` */
+function nextOccurrence(ev, from){
+  for(let i=0;i<9;i++){
+    const probe = new Date(from.getTime() + i*86400000);
+    const p = tzParts(ev.tz, probe);
+    const [H,M] = ev.t.split(':').map(Number);
+    const inst = instantOf(ev.tz, p.y, p.m, p.d, H, M);
+    if(inst < from.getTime() - 1000) continue;
+    const dow = WD.indexOf(tzParts(ev.tz,new Date(inst)).wd);
+    if(ev.days==='wd' && (dow===0||dow===6)) continue;
+    return inst;
+  }
+  return null;
+}
+function prevOccurrence(ev, from){
+  for(let i=0;i<9;i++){
+    const probe = new Date(from.getTime() - i*86400000);
+    const p = tzParts(ev.tz, probe);
+    const [H,M] = ev.t.split(':').map(Number);
+    const inst = instantOf(ev.tz, p.y, p.m, p.d, H, M);
+    if(inst > from.getTime()) continue;
+    const dow = WD.indexOf(tzParts(ev.tz,new Date(inst)).wd);
+    if(ev.days==='wd' && (dow===0||dow===6)) continue;
+    return inst;
+  }
+  return null;
+}
+
+function fmtCountdown(ms){
+  if(ms<0) ms=0;
+  const s=Math.floor(ms/1000), h=Math.floor(s/3600), m=Math.floor(s%3600/60), sec=s%60;
+  if(h>=1) return String(h).padStart(2,'0')+'h '+String(m).padStart(2,'0')+'m';
+  return String(m).padStart(2,'0')+'m '+String(sec).padStart(2,'0')+'s';
+}
+function pad(n){return String(n).padStart(2,'0')}
+
+/* ---------------- render ---------------- */
+let bandBuilt = false;
+
+function tick(){
+  const now = new Date();
+
+  // UTC header
+  document.getElementById('utc').textContent =
+    pad(now.getUTCHours())+':'+pad(now.getUTCMinutes())+':'+pad(now.getUTCSeconds());
+  document.getElementById('utcdate').textContent =
+    WD[now.getUTCDay()].toUpperCase()+' '+pad(now.getUTCDate())+'.'+pad(now.getUTCMonth()+1)+'.'+now.getUTCFullYear();
+
+  // clock wall
+  CITIES.forEach((c,i)=>{
+    const p = tzParts(c.tz, now);
+    const sec = p.S, min = p.M + sec/60, hr = (p.H%12) + min/60;
+    const set=(id,deg)=>{const e=document.getElementById(id); if(e) e.setAttribute('transform',`rotate(${deg} 50 50)`)};
+    set('c'+i+'-h', hr*30); set('c'+i+'-m', min*6); set('c'+i+'-s', sec*6);
+    document.getElementById('lt'+i).textContent = pad(p.H)+':'+pad(p.M);
+    const weekend = p.wd==='Sat'||p.wd==='Sun';
+    const st = deskState(p.H, weekend);
+    document.getElementById('st'+i).textContent = st.t;
+    const tint = document.getElementById('c'+i+'-tint');
+    if(tint) tint.setAttribute('opacity', (p.H<5||p.H>=23) ? '0.10' : '0');
+    const el = document.getElementById('clk'+i);
+    el.className = 'clk' + (st.k?(' '+st.k):'');
+  });
+
+  // who owns the day — the desk in its morning peak furthest along
+  const owner = ownerOfTheDay(now);
+  document.getElementById('owns').innerHTML = owner;
+
+  // feeds
+  const upcoming = EVENTS.map(ev=>({ev,at:nextOccurrence(ev,now)}))
+    .filter(x=>x.at!==null).sort((a,b)=>a.at-b.at).slice(0,9);
+  document.getElementById('next').innerHTML = upcoming.map(x=>{
+    const d = x.at - now.getTime();
+    const lp = tzParts(x.ev.tz, new Date(x.at));
+    const u = new Date(x.at);
+    const [lbl,cls] = CONFLBL[x.ev.conf];
+    return `<div class="row${d<1800000?' soon':''}">
+      <div class="cd">${fmtCountdown(d)}</div>
+      <div class="what"><span class="org">${x.ev.org}</span>${x.ev.label}<span class="conf ${cls}">${lbl}</span></div>
+      <div class="when">${pad(lp.H)}:${pad(lp.M)} local<i>${pad(u.getUTCHours())}:${pad(u.getUTCMinutes())} UTC</i></div>
+    </div>`;
+  }).join('');
+
+  const recent = EVENTS.map(ev=>({ev,at:prevOccurrence(ev,now)}))
+    .filter(x=>x.at!==null && now.getTime()-x.at < 3600000)
+    .sort((a,b)=>b.at-a.at);
+  document.getElementById('recent').innerHTML = recent.length ? recent.map(x=>{
+    const d = now.getTime()-x.at;
+    const [lbl,cls] = CONFLBL[x.ev.conf];
+    return `<div class="row">
+      <div class="cd">${fmtCountdown(d)}</div>
+      <div class="what"><span class="org">${x.ev.org}</span>${x.ev.label}<span class="conf ${cls}">${lbl}</span></div>
+      <div class="when">ago</div>
+    </div>`;
+  }).join('') : `<div class="row"><div class="cd">—</div><div class="what">Quiet hour. Nothing on the fixed schedule has fired in the last sixty minutes.</div><div class="when"></div></div>`;
+
+  if(!bandBuilt){ buildBand(now); bandBuilt = true; }
+  const frac = ((now.getTime()%86400000)/86400000);
+  const nm = document.getElementById('nowmark');
+  if(nm) nm.style.left = (frac*100)+'%';
+}
+
+function ownerOfTheDay(now){
+  // the desk currently in its 06:00–10:00 local window is setting the day's agenda
+  const candidates = CITIES.map(c=>({c,p:tzParts(c.tz,now)})).filter(x=>x.p.H>=6 && x.p.H<10);
+  if(candidates.length){
+    const lead = candidates.sort((a,b)=>b.p.H-a.p.H)[0];
+    const mins = (10-lead.p.H)*60 - lead.p.M;
+    return `The day belongs to <b>${lead.c.city}</b> — its newsrooms are in the morning window that sets what the rest of the world will chase. <span class="mono">${Math.floor(mins/60)}h ${pad(mins%60)}m</span> until it hands off.`;
+  }
+  const evening = CITIES.map(c=>({c,p:tzParts(c.tz,now)})).filter(x=>x.p.H>=20 || x.p.H<1);
+  if(evening.length){
+    return `No desk is in its morning window. <b>${evening[0].c.city}</b> and its neighbours are on deadline; the agenda is being closed, not set.`;
+  }
+  return `Between shifts. The wire is carrying the day and no single desk owns it.`;
+}
+
+function buildBand(now){
+  const band = document.getElementById('band');
+  for(let h=0;h<=24;h+=3){
+    const t=document.createElement('div'); t.className='tick';
+    t.style.left=(h/24*100)+'%';
+    t.innerHTML=`<span>${pad(h%24)}</span>`;
+    band.appendChild(t);
+  }
+  EVENTS.forEach(ev=>{
+    const at = nextOccurrence(ev, now); if(at===null) return;
+    const u = new Date(at);
+    const frac = (u.getUTCHours()*60+u.getUTCMinutes())/1440;
+    const e=document.createElement('div');
+    e.className='ev'+(ev.conf==='con'?' con':'');
+    e.style.left=(frac*100)+'%';
+    e.title=ev.org+' — '+ev.label;
+    band.appendChild(e);
+  });
+  const nm=document.createElement('div'); nm.className='nowmark'; nm.id='nowmark';
+  band.appendChild(nm);
+}
+
+tick();
+setInterval(tick,1000);
+</script>
+</body>
+</html>
